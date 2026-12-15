@@ -1,0 +1,8 @@
+{
+  "name": "certicite",
+  "version": "0.2.0",
+  "description": "Verifiable Canadian legal research across federal, Ontario, Alberta, and New Brunswick statutes and regulations, Federal Court and provincial court decisions, IRCC policy instructions, and IRB guidance for licensed lawyers, Quebec notaries, paralegals, and RCICs.",
+  "homepage": "https://certicite.com",
+  "repository": "https://github.com/Certicite/certicite-mcp",
+  "license": "MIT"
+}

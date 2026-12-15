@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "certicite": {
+      "type": "http",
+      "url": "https://certicite.com/mcp"
+    }
+  }
+}
