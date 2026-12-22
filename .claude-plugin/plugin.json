@@ -11,6 +11,9 @@
   "repository": "https://github.com/Certicite/certicite-mcp",
   "license": "MIT",
   "privacyPolicyUrl": "https://certicite.com/privacy",
+  "supportUrl": "https://certicite.com/support",
+  "documentationUrl": "https://certicite.com/support",
+  "termsOfServiceUrl": "https://certicite.com/terms",
   "keywords": [
     "canada",
     "law",
