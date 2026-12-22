@@ -15,7 +15,7 @@ Then ask, for example:
 ## Remote MCP Endpoint
 
 - **URL:** `https://certicite.com/mcp`
-- **Access:** Free statute and deadline lookups work immediately. Case search, policy search, citation verification, and proposition auditing require a verified practitioner account (Canadian lawyer, Quebec notary, licensed paralegal, RCIC, or eligible diploma student) and a paid plan. Sign up at `https://certicite.com/signup`.
+- **Access:** All 16 tools require sign-in. Enter your email when connecting to create a free account (50 statute and deadline calls a week). Case search, policy search, citation verification, proposition auditing and higher limits require a confirmed Canadian legal licence (lawyer, Quebec notary, licensed paralegal, RCIC, or eligible diploma student) and a paid plan. Confirm your licence at `https://certicite.com/signup`.
 
 ## Included Skills
 
