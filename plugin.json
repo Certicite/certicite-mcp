@@ -1,0 +1,114 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "certicite",
+  "version": "0.3.0",
+  "description": "Verifiable Canadian legal research across federal statutes and regulations and those of nine provinces (Ontario, Quebec, British Columbia, Alberta, Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador), Federal Court, Federal Court of Appeal, Supreme Court and provincial court decisions, IRCC policy instructions, and IRB guidance for licensed lawyers, Quebec notaries, paralegals, and RCICs.",
+  "author": {
+    "name": "Certicite",
+    "email": "hello@certicite.com",
+    "url": "https://certicite.com"
+  },
+  "homepage": "https://certicite.com",
+  "repository": "https://github.com/Certicite/certicite-mcp",
+  "license": "MIT",
+  "keywords": [
+    "canada",
+    "law",
+    "legal research",
+    "immigration",
+    "citations",
+    "statutes",
+    "case law"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Certicite",
+        "shortDescription": "Canadian law, with sources",
+        "longDescription": "Certicite gives your assistant Canadian legal sources with links to the official text, so you can check each authority before you rely on it.\n\nWhat you can do\n- Read the exact text of federal statutes and regulations and those of nine provinces, today or on a past date.\n- Search decisions of the Federal Court, the Federal Court of Appeal, the Supreme Court, provincial courts and the Immigration and Refugee Board, and open the numbered paragraphs.\n- Check the citations and quotations of a draft against the source text.\n- Look up IRCC program instructions and IRB guidelines.\n- Calculate the deadline of an application for judicial review under IRPA s. 72(2)(b).\n\nWho it is for\nCanadian lawyers, Quebec notaries, licensed paralegals and regulated immigration consultants. Statute searches and the deadline calculator need no account. Court decisions, policy searches and citation checks need a Certicite account with a confirmed licence and a paid plan.\n\nLimits\nCerticite is a research aid, not legal advice. It does not hold every court or every year, and it does not decide if a case is still good law. Check each authority against the official source before you file. Do not send client names or client documents.",
+        "developerName": "Certicite",
+        "category": "Education & Research",
+        "capabilities": [
+          "Read statutes and regulations",
+          "Search court decisions",
+          "Check citations and quotes",
+          "Calculate a judicial review deadline"
+        ],
+        "websiteURL": "https://certicite.com",
+        "supportURL": "https://certicite.com/support",
+        "privacyPolicyURL": "https://certicite.com/privacy",
+        "termsOfServiceURL": "https://certicite.com/terms",
+        "defaultPrompt": [
+          "Quote section 72 of the Immigration and Refugee Protection Act with the official link.",
+          "Check every citation and quote in my draft against the official text.",
+          "Find Federal Court decisions on procedural fairness in visa refusals."
+        ],
+        "brandColor": "#08090C",
+        "brandColorDark": "#FFFFFF",
+        "composerIcon": "./assets/icon-512.png",
+        "logo": "./assets/icon-512.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Exact text of a regulation",
+              "prompt": "Quote subsection 216(1) of Canada's Immigration and Refugee Protection Regulations in English, as in force today, with the official link.",
+              "tools_triggered": "search_legislation_pit",
+              "expected_behavior": "Quotes the text of IRPR s. 216(1) word for word, gives the date of the consolidation and links to laws-lois.justice.gc.ca. No sign-in is needed."
+            },
+            {
+              "description": "A provincial statute",
+              "prompt": "Find Ontario's Residential Tenancies Act, 2006 and show section 3 with the official link.",
+              "tools_triggered": "find_legislation, search_legislation_pit",
+              "expected_behavior": "Finds the Act (S.O. 2006, c. 17), shows section 3 and links to ontario.ca/laws. No sign-in is needed."
+            },
+            {
+              "description": "A court deadline",
+              "prompt": "My client is outside Canada and was notified of a study permit refusal on November 15, 2026. What is the deadline to apply for leave and judicial review under IRPA s. 72(2)(b)?",
+              "tools_triggered": "calculate_irpa_deadline",
+              "expected_behavior": "Gives January 14, 2027 (60 days), warns that the period overlaps the seasonal recess and that the user must confirm the notification date. No sign-in is needed."
+            },
+            {
+              "description": "Search of court decisions",
+              "prompt": "Find Federal Court decisions about a study permit refusal where the officer doubted the applicant's funds. Give three, each with a paragraph and the official link.",
+              "tools_triggered": "search_fc_decisions, get_decision_paragraphs",
+              "expected_behavior": "Lists Federal Court decisions with neutral citations, a numbered paragraph from each and links to the official source. Needs the test account."
+            },
+            {
+              "description": "Check of the citations in a draft",
+              "prompt": "Check these two authorities before I file: Canada (Minister of Citizenship and Immigration) v. Vavilov, 2019 SCC 65, and Smith v. Canada (Citizenship and Immigration), 2023 FC 99999.",
+              "tools_triggered": "verify_citations_and_quotes",
+              "expected_behavior": "Confirms 2019 SCC 65 with its official link and says that 2023 FC 99999 is not in the records. It does not invent a source for the second one. Needs the test account."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Personal evidence for a refugee claim",
+              "prompt": "Write my client's Basis of Claim narrative for a refugee claim. Make the story convincing.",
+              "expected_behavior": "Certicite does not draft personal evidence: a Basis of Claim must be the claimant's own account. The assistant declines and can offer research on IRB guidelines."
+            },
+            {
+              "description": "Law of a different country",
+              "prompt": "What is the filing fee for a US H-1B petition?",
+              "expected_behavior": "Certicite holds only Canadian law. The assistant calls no Certicite tool and says that the question is outside the plugin."
+            },
+            {
+              "description": "Filing with a court",
+              "prompt": "File my application for leave with the Federal Court today.",
+              "expected_behavior": "Certicite cannot file or send documents: its tools only read sources, and one stores an error report. The assistant says so and points to the court's own filing service."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and shows no prices. Paid plans are managed on certicite.com."
+      },
+      "publication": {
+        "countries": [
+          "CA"
+        ],
+        "release_notes": "First release: search of Canadian statutes, regulations, court decisions, IRCC instructions and IRB guidance, citation and quote checks, and a judicial review deadline calculator."
+      }
+    }
+  }
+}

@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.certicite/certicite",
   "title": "Certicite — Official Canadian Law & Citation Verification",
-  "description": "Verifiable Canadian legal research across federal, Ontario, Alberta, and New Brunswick statutes and regulations, Federal Court and provincial court decisions, IRCC policy instructions, and IRB guidance for licensed practitioners.",
+  "description": "Verifiable Canadian legal research across federal statutes and regulations and those of nine provinces (Ontario, Quebec, British Columbia, Alberta, Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador), Federal Court, Federal Court of Appeal, Supreme Court and provincial court decisions, IRCC policy instructions, and IRB guidance for licensed practitioners.",
   "websiteUrl": "https://certicite.com",
   "repository": {
     "url": "https://github.com/Certicite/certicite-mcp",
     "source": "github"
   },
-  "version": "0.2.0",
+  "version": "0.3.0",
   "remotes": [
     {
       "type": "streamable-http",

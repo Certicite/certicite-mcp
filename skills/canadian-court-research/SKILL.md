@@ -1,6 +1,6 @@
 ---
 name: canadian-court-research
-description: Search Federal Court immigration decisions and loaded provincial appellate decisions, read exact numbered paragraphs, inspect later citing cases, and flag data issues with Certicite.
+description: Search Federal Court, Federal Court of Appeal and Supreme Court immigration decisions, IRB refugee decisions (RAD and RPD) and loaded provincial and territorial court decisions, read exact numbered paragraphs, inspect later citing cases, and flag data issues with Certicite.
 ---
 
 # Canadian Court Case Research Workflow
@@ -9,7 +9,7 @@ Use this workflow when researching Federal Court immigration jurisprudence or pr
 
 ## Coverage & Rules
 - **Privacy first:** Never ask the user to paste unredacted client names, UCIs, SINs, passport numbers, or application numbers. Remind them to redact PII before sharing facts.
-- **Loaded courts:** Federal Court immigration decisions (`FC` / `CF`, 2020 to present) via `search_fc_decisions`, and loaded provincial/territorial courts (currently `NLCA`) via `search_provincial_decisions`. **Supreme Court of Canada (`SCC`) and Federal Court of Appeal (`FCA`) decisions are not loaded.**
+- **Loaded courts:** Federal Court immigration decisions (`FC` / `CF`, August 2019 to present), and the immigration decisions of the Federal Court of Appeal (`FCA` / `CAF`, from 2001) and the Supreme Court of Canada (`SCC` / `CSC`, from 2002), via `search_fc_decisions` (filter with `court`); loaded provincial/territorial courts (NL, BC, ON, NS, YT, NB, MB: the tool description lists the court codes) via `search_provincial_decisions`; IRB Refugee Appeal Division and Refugee Protection Division decisions (`RAD`, `RPD`) via `search_irb_decisions`. **FCA and SCC decisions outside immigration law are not loaded, and FCA and SCC hits carry no extracted reasons.**
 - **Credit discipline:** Batch all citations and quotes into a single `verify_citations_and_quotes` call rather than calling it once per case. Pass `file_label` (a short non-PII matter code, never a client name) if the practitioner tracks usage by client file.
 
 ## Steps
@@ -21,14 +21,16 @@ Use this workflow when researching Federal Court immigration jurisprudence or pr
      - Note `program: "mandamus"` matches delay / `no_refusal_yet` cases across all programs.
    - **Provincial/territorial decisions (`search_provincial_decisions`):**
      - Search loaded provincial courts (check `court` / `province` parameters, e.g., `province: "NL"`, `court: "NLCA"`). Do not claim coverage for unloaded provincial courts.
+   - **IRB refugee decisions (`search_irb_decisions`):**
+     - Search RAD and RPD decisions (`division`, `outcome`, `date_from`, `date_to`). For RPD, `outcome: "allowed"` means the claim was accepted. The text is the IRB's English version, and names of parties are replaced with XXXX.
 2. **Read full context before quoting (`get_decision_paragraphs`):**
-   - Pass a neutral citation (`"2025 FC 1837"`, `"2012 NLCA 8"`) or a Federal Court file number (`"IMM-9406-25"`).
+   - Pass a neutral citation (`"2025 FC 1837"`, `"2012 NLCA 8"`), a Federal Court file number (`"IMM-9406-25"`), or an IRB citation (`"RAD MC0-09442"`, `"2020 RLLR 127"`) or file number (`"MC0-09442"`).
    - Start at `para_start: 1` when you need the cover page (court file, decision date, judge, parties, and any **publication ban notice** — always preserve publication bans!).
    - To jump directly to relevant paragraphs in a long decision, call `get_decision_paragraphs` with `query` (returns matching paragraph numbers and passages).
    - If a court file number returns a list of multiple decisions, pick the right citation and call again.
 3. **Check later citing decisions (`get_case_treatment`):**
-   - Call `get_case_treatment` with any `FC`, `FCA`, or `SCC` citation to list later Federal Court decisions in the corpus that cite it, with citing paragraph numbers and snippets.
-   - **Important limitation:** `get_case_treatment` lists citing Federal Court cases only — it does **not** determine whether a case was followed, distinguished, or overturned, and FCA/SCC appeals are not loaded. Always read the citing paragraphs and remind the practitioner to check appeals and treatment in a citator.
+   - Call `get_case_treatment` with any `FC`, `FCA`, or `SCC` citation to list later decisions in the corpus (FC, and FCA and SCC immigration decisions) that cite it, with citing paragraph numbers and snippets.
+   - **Important limitation:** `get_case_treatment` does **not** determine whether a case was followed, distinguished, or overturned, and an FCA or SCC appeal outside immigration law is not loaded. Always read the citing paragraphs and remind the practitioner to check appeals and treatment in a citator.
 4. **Verify before presenting (`verify_citations_and_quotes`):**
    - Before presenting your final research memo, call `verify_citations_and_quotes` **once** with every neutral citation, style of cause, paragraph number, verbatim quote, and claimed outcome in your draft.
    - Remove or explicitly flag any unverified citation, wrong paragraph, or non-verbatim quote.

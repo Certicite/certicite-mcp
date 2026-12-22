@@ -1,18 +1,28 @@
 # Certicite Plugin for AI Assistants
 
-Certicite connects your AI assistant to verified Canadian legal sources — federal, Ontario, Alberta, and New Brunswick statutes and regulations, Federal Court and provincial court decisions, IRCC Program Delivery Instructions, and IRB guidance — with deterministic citation, quote, and deadline verification.
+Certicite connects your AI assistant to verified Canadian legal sources — federal statutes and regulations and those of nine provinces (Ontario, Quebec, British Columbia, Alberta, Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador), Federal Court, Federal Court of Appeal, Supreme Court and provincial court decisions, IRCC Program Delivery Instructions, and IRB guidance — with deterministic citation, quote, and deadline verification.
+
+## Install
+
+- **Claude:** open **Settings → Connectors → Add custom connector** and paste `https://certicite.com/mcp`.
+- **ChatGPT and Microsoft Copilot:** paste the same address. The steps are on `https://certicite.com/#connect`.
+
+Then ask, for example:
+
+- "Quote section 216 of the Immigration and Refugee Protection Regulations as in force today, with the official link."
+- "Check every citation and quote in this draft against the official text."
 
 ## Remote MCP Endpoint
 
 - **URL:** `https://certicite.com/mcp`
-- **Access:** Free statute and deadline lookups work immediately. Case search, policy search, citation verification, and proposition auditing require a verified practitioner account (Canadian lawyer, Quebec notary, licensed paralegal, RCIC, or eligible diploma student). Sign up at `https://certicite.com/signup`.
+- **Access:** Free statute and deadline lookups work immediately. Case search, policy search, citation verification, and proposition auditing require a verified practitioner account (Canadian lawyer, Quebec notary, licensed paralegal, RCIC, or eligible diploma student) and a paid plan. Sign up at `https://certicite.com/signup`.
 
 ## Included Skills
 
 | Skill | Focus | Tools Covered |
 |---|---|---|
-| `canadian-legislation-research` | Federal (including Constitution & Charter), Ontario, Alberta, and New Brunswick Acts and regulations | `find_legislation`, `search_legislation_text`, `search_legislation_pit`, `get_statute_definition` |
-| `canadian-court-research` | Federal Court immigration jurisprudence and loaded provincial appellate decisions | `search_fc_decisions`, `search_provincial_decisions`, `get_decision_paragraphs`, `get_case_treatment`, `report_error` |
+| `canadian-legislation-research` | Federal (including Constitution & Charter) and provincial (ON, QC, BC, AB, SK, MB, NS, NB, NL) Acts and regulations | `find_legislation`, `search_legislation_text`, `search_legislation_pit`, `get_statute_definition` |
+| `canadian-court-research` | Federal Court, Federal Court of Appeal and Supreme Court immigration decisions, IRB refugee decisions (RAD, RPD) and loaded provincial and territorial court decisions | `search_fc_decisions`, `search_provincial_decisions`, `search_irb_decisions`, `get_decision_paragraphs`, `get_case_treatment`, `report_error` |
 | `ircc-brief-audit` | Batch citation, quote, outcome, and proposition-support verification plus AI declarations | `verify_citations_and_quotes`, `get_case_treatment`, `audit_proposition_support`, `generate_ai_declaration`, `report_error` |
 | `ircc-refusal-analysis` | Structured immigration refusal analysis with deterministic JR deadlines and point-in-time law/policy | `calculate_irpa_deadline`, `search_legislation_pit`, `get_statute_definition`, `search_ircc_pdis`, `search_fc_decisions`, `get_decision_paragraphs`, `verify_citations_and_quotes` |
 | `ircc-policy-timeline` | Point-in-time comparison of IRPA/IRPR and dated IRCC Program Delivery Instructions | `search_legislation_pit`, `search_ircc_pdis`, `get_statute_definition` |
@@ -31,7 +41,7 @@ Certicite connects your AI assistant to verified Canadian legal sources — fede
 - **Privacy & Compliance:** `https://certicite.com/privacy` (`https://certicite.com/trust`)
 - **Terms of Use:** `https://certicite.com/terms`
 - **Quebec Law 25 PIA Template:** `https://certicite.com/law25-pia`
-- **Support:** `hello@certicite.com`
+- **Support:** `https://certicite.com/support` (`hello@certicite.com`)
 
 ## License
 

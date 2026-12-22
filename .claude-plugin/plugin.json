@@ -1,8 +1,23 @@
 {
   "name": "certicite",
-  "version": "0.2.0",
-  "description": "Verifiable Canadian legal research across federal, Ontario, Alberta, and New Brunswick statutes and regulations, Federal Court and provincial court decisions, IRCC policy instructions, and IRB guidance for licensed lawyers, Quebec notaries, paralegals, and RCICs.",
+  "version": "0.3.0",
+  "description": "Verifiable Canadian legal research across federal statutes and regulations and those of nine provinces (Ontario, Quebec, British Columbia, Alberta, Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador), Federal Court, Federal Court of Appeal, Supreme Court and provincial court decisions, IRCC policy instructions, and IRB guidance for licensed lawyers, Quebec notaries, paralegals, and RCICs.",
+  "author": {
+    "name": "Certicite",
+    "email": "hello@certicite.com",
+    "url": "https://certicite.com"
+  },
   "homepage": "https://certicite.com",
   "repository": "https://github.com/Certicite/certicite-mcp",
-  "license": "MIT"
+  "license": "MIT",
+  "privacyPolicyUrl": "https://certicite.com/privacy",
+  "keywords": [
+    "canada",
+    "law",
+    "legal research",
+    "immigration",
+    "citations",
+    "statutes",
+    "case law"
+  ]
 }
