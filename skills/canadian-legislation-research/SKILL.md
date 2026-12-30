@@ -1,6 +1,6 @@
 ---
 name: canadian-legislation-research
-description: Research exact statutory and regulatory provisions across federal Canadian law (including the Constitution Acts and Charter) and nine provinces using Certicite's official legislation tools.
+description: Research exact statutory and regulatory provisions across federal Canadian law (including the Constitution Acts and Charter), all ten provinces, Yukon, and Northwest Territories using Certicite's official legislation tools.
 ---
 
 # Canadian Legislation Research Workflow
@@ -8,15 +8,15 @@ description: Research exact statutory and regulatory provisions across federal C
 Use this workflow whenever a practitioner asks for the text, meaning, or cross-references of a Canadian Act, regulation, rule of court, code of practice, or constitutional provision.
 
 ## Coverage & Limits
-- **Loaded jurisdictions:** Federal (`CA`, including the Constitution Acts, 1867 to 1982 and the Charter), Ontario (`ON`), Quebec (`QC`), British Columbia (`BC`, English only), Alberta (`AB`, including Codes of Practice and Regional Plans' Regulatory Details), Saskatchewan (`SK`), Manitoba (`MB`), Nova Scotia (`NS`), New Brunswick (`NB`, including Rules of Court), and Newfoundland and Labrador (`NL`, consolidated to 2026-07-07).
+- **Loaded jurisdictions:** Federal (`CA`, including the Constitution Acts, 1867 to 1982 and the Charter), Ontario (`ON`), Quebec (`QC`), British Columbia (`BC`, English only), Alberta (`AB`, including Codes of Practice and Regional Plans' Regulatory Details), Saskatchewan (`SK`), Manitoba (`MB`), Nova Scotia (`NS`), New Brunswick (`NB`, including Rules of Court), Newfoundland and Labrador (`NL`, consolidated to 2026-07-07), Prince Edward Island (`PE`), Yukon (`YT`, English and French), and Northwest Territories (`NT`, English and French).
 - **Point-in-time history:** Only `IRPA` and `IRPR` store historical past wordings (since 2003-01-01 / 2006-03-22). All other Acts and regulations return their current wording in force (plus Alberta, Manitoba, and Newfoundland and Labrador not-in-force texts explicitly marked `[Not in force]`).
-- **Unloaded provinces/territories:** If a practitioner asks for legislation from a jurisdiction not listed above (e.g., PE, YT, NT, NU), state clearly that it is not loaded in Certicite and do not recite statutory text from memory.
+- **Unloaded jurisdictions:** If a practitioner asks for Nunavut (`NU`) legislation, state clearly that it is not loaded in Certicite and do not recite statutory text from memory.
 
 ## Steps
 
 1. **Resolve the `act_code` first (`find_legislation`):**
    - For `IRPA` and `IRPR`, you may pass `act_code: "IRPA"` or `"IRPR"` directly.
-   - For any other Act or regulation, call `find_legislation` with words of the English or French title or the citation (e.g., `"Criminal Code"`, `"Residential Tenancies Act"`, `"O. Reg. 516/06"`, `"SOR/98-106"`, `"Alta. Reg. 133/2025"`, `"N.B. Reg. 84-295"`), optionally filtered by `jurisdiction` (`CA`, `ON`, `QC`, `BC`, `AB`, `SK`, `MB`, `NS`, `NB`, `NL`) and `kind` (`act` or `regulation`).
+   - For any other Act or regulation, call `find_legislation` with words of the English or French title or the citation (e.g., `"Criminal Code"`, `"Residential Tenancies Act"`, `"O. Reg. 516/06"`, `"SOR/98-106"`, `"Alta. Reg. 133/2025"`, `"N.B. Reg. 84-295"`), optionally filtered by `jurisdiction` (`CA`, `ON`, `QC`, `BC`, `AB`, `SK`, `MB`, `NS`, `NB`, `NL`, `PE`, `YT`, `NT`) and `kind` (`act` or `regulation`).
 2. **Search inside statutory text when the section number is unknown (`search_legislation_text`):**
    - Call `search_legislation_text` with key English or French words (diacritic-insensitive; exact all-word matches rank first ignoring common EN/FR stopwords, and when few substantive Act sections match every word, closely related sections matching key word pairs are included and flagged with `SOME_WORDS` and `partial_match: true`).
    - Filter by `jurisdiction`, `act_code` (to search inside one Act), or `language` (`en` or `fr`) to narrow results.

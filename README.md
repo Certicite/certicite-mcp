@@ -1,6 +1,6 @@
 # Certicite Plugin for AI Assistants
 
-Certicite connects your AI assistant to verified Canadian legal sources — federal statutes and regulations and those of nine provinces (Ontario, Quebec, British Columbia, Alberta, Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador), Federal Court, Federal Court of Appeal, Supreme Court and provincial court decisions, IRCC Program Delivery Instructions, and IRB guidance — with deterministic citation, quote, and deadline verification.
+Certicite connects your AI assistant to verified Canadian legal sources — federal statutes and regulations, all ten provinces (Ontario, Quebec, British Columbia, Alberta, Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador, Prince Edward Island), Yukon, and Northwest Territories, Federal Court, Federal Court of Appeal, Supreme Court and provincial court decisions, IRCC Program Delivery Instructions, and IRB guidance — with deterministic citation, quote, and deadline verification.
 
 ## Install
 
@@ -21,7 +21,7 @@ Then ask, for example:
 
 | Skill | Focus | Tools Covered |
 |---|---|---|
-| `canadian-legislation-research` | Federal (including Constitution & Charter) and provincial (ON, QC, BC, AB, SK, MB, NS, NB, NL) Acts and regulations | `find_legislation`, `search_legislation_text`, `search_legislation_pit`, `get_statute_definition` |
+| `canadian-legislation-research` | Federal (including Constitution & Charter) and provincial/territorial (ON, QC, BC, AB, SK, MB, NS, NB, NL, PE, YT, NT) Acts and regulations | `find_legislation`, `search_legislation_text`, `search_legislation_pit`, `get_statute_definition` |
 | `canadian-court-research` | Federal Court, Federal Court of Appeal and Supreme Court immigration decisions, IRB refugee decisions (RAD, RPD) and loaded provincial and territorial court decisions | `search_fc_decisions`, `search_provincial_decisions`, `search_irb_decisions`, `get_decision_paragraphs`, `get_case_treatment`, `report_error` |
 | `ircc-brief-audit` | Batch citation, quote, outcome, and proposition-support verification plus AI declarations | `verify_citations_and_quotes`, `get_case_treatment`, `audit_proposition_support`, `generate_ai_declaration`, `report_error` |
 | `ircc-refusal-analysis` | Structured immigration refusal analysis with deterministic JR deadlines and point-in-time law/policy | `calculate_irpa_deadline`, `search_legislation_pit`, `get_statute_definition`, `search_ircc_pdis`, `search_fc_decisions`, `get_decision_paragraphs`, `verify_citations_and_quotes` |

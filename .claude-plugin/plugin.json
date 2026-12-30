@@ -1,7 +1,7 @@
 {
   "name": "certicite",
   "version": "0.3.0",
-  "description": "Verifiable Canadian legal research across federal statutes and regulations and those of nine provinces (Ontario, Quebec, British Columbia, Alberta, Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador), Federal Court, Federal Court of Appeal, Supreme Court and provincial court decisions, IRCC policy instructions, and IRB guidance for licensed lawyers, Quebec notaries, paralegals, and RCICs.",
+  "description": "Verifiable Canadian legal research across federal statutes and regulations, all ten provinces (Ontario, Quebec, British Columbia, Alberta, Saskatchewan, Manitoba, Nova Scotia, New Brunswick, Newfoundland and Labrador, Prince Edward Island), Yukon, and Northwest Territories, Federal Court, Federal Court of Appeal, Supreme Court and provincial court decisions, IRCC policy instructions, and IRB guidance for licensed lawyers, Quebec notaries, paralegals, and RCICs.",
   "author": {
     "name": "Certicite",
     "email": "hello@certicite.com",
