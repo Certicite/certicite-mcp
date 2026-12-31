@@ -30,8 +30,8 @@ Use this workflow when researching Federal Court immigration jurisprudence or pr
    - To jump directly to relevant paragraphs in a long decision, call `get_decision_paragraphs` with `query` (returns matching paragraph numbers and passages).
    - If a court file number returns a list of multiple decisions, pick the right citation and call again.
 3. **Check later citing decisions (`get_case_treatment`):**
-   - Call `get_case_treatment` with any `FC`, `FCA`, or `SCC` citation to list later decisions in the corpus (FC, and FCA and SCC immigration decisions) that cite it, with citing paragraph numbers and snippets.
-   - **Important limitation:** `get_case_treatment` does **not** determine whether a case was followed, distinguished, or overturned, and an FCA or SCC appeal outside immigration law is not loaded. Always read the citing paragraphs and remind the practitioner to check appeals and treatment in a citator.
+   - Call `get_case_treatment` with a citation from the federal courts (`FC`, `FCT`, `FCA`, `SCC` including historical `SCR`, `TCC`, `CMAC`), federal tribunals, loaded provincial/territorial courts and Ontario tribunals, or IRB (`RAD`, `RPD`, `RLLR`) to list later decisions in that corpus that cite it, with citing paragraph numbers and snippets. Federal court lookups merge immigration and general federal court decisions; tribunal and provincial lookups search their own database only.
+   - **Important limitation:** `get_case_treatment` does **not** determine whether a case was followed, distinguished, or overturned, and citations from other jurisdictions or unloaded courts are not included. Always read the citing paragraphs and remind the practitioner to check appeals and treatment in a citator.
 4. **Verify before presenting (`verify_citations_and_quotes`):**
    - Before presenting your final research memo, call `verify_citations_and_quotes` **once** with every neutral citation, style of cause, paragraph number, verbatim quote, and claimed outcome in your draft.
    - Remove or explicitly flag any unverified citation, wrong paragraph, or non-verbatim quote.
